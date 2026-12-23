@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    overflow-x: hidden;
+    /* No blinking text cursor when tapping/clicking plain text... */
+    caret-color: transparent;
+  }
+
+  /* ...only where you can actually type. */
+  input,
+  textarea,
+  select,
+  [contenteditable='true'] {
+    caret-color: auto;
+  }
+
+  /* Tapping buttons, links and menus shouldn't select their text. */
+  button,
+  a,
+  label,
+  nav,
+  [role='tab'],
+  [role='button'] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* No focus ring after a mouse click/tap; keyboard users still get it (:focus-visible). */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* iPhones zoom in on inputs smaller than 16px: keep them at 16px on phones. */
+  @media (max-width: 639px) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition duration-150 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap;
+  }
+  .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+  .btn-lg { @apply px-6 py-3 text-base; }
+  .btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
+  .btn-accent { @apply btn bg-accent-500 text-white shadow-sm hover:bg-accent-600; }
+  .btn-outline { @apply btn border border-gray-300 bg-white text-ink hover:border-gray-400 hover:bg-gray-50; }
+  .btn-ghost { @apply btn text-gray-700 hover:bg-gray-100; }
+  .btn-danger { @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50; }
+  .btn-success { @apply btn bg-emerald-600 text-white shadow-sm hover:bg-emerald-700; }
+
+  /* Forms */
+  .label { @apply mb-1.5 block text-sm font-medium text-gray-700; }
+  .input {
+    @apply w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-base text-ink sm:text-sm
+      placeholder:text-gray-400 outline-none transition
+      focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+  }
+  .hint { @apply mt-1 text-xs text-gray-500; }
+
+  /* Surfaces */
+  .card { @apply rounded-2xl border border-gray-200/80 bg-white shadow-soft; }
+
+  /* Messages */
+  .alert { @apply flex items-start gap-2 rounded-xl border px-3.5 py-3 text-sm; }
+  .alert-error { @apply alert border-red-200 bg-red-50 text-red-700; }
+  .alert-success { @apply alert border-emerald-200 bg-emerald-50 text-emerald-800; }
+  .alert-info { @apply alert border-amber-200 bg-amber-50 text-amber-800; }
+
+  /* Small labels */
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
+
+/* Save-button heart burst */
+@keyframes heart-burst {
+  0% { transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(0.4); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-22px) scale(1); opacity: 0; }
+}
+.heart-particle { animation: heart-burst 0.6s ease-out forwards; }
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.animate-heart-pop { animation: heart-pop 0.4s ease-out; }
+
+/* 3D card flip helpers */
+.flip-inner { transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transform-style: preserve-3d; }
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-toast-in { animation: toast-in 0.2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
